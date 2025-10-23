@@ -1,3 +1,4 @@
+# Core dependencies
 schedule==1.1.0
 numpy==1.24.3
 argparse==1.4.0
@@ -6,3 +7,15 @@ dlib==19.24.1
 opencv-python==4.5.5.64
 scipy==1.10.1
 cmake==3.22.5
+
+# Testing dependencies
+pytest==7.4.3
+pytest-html==4.1.1
+pytest-timeout==2.1.0
+pytest-cov==4.1.0
+psutil==5.9.6
+
+# Development dependencies
+black==23.9.1
+flake8==6.1.0
+mypy==1.6.1
