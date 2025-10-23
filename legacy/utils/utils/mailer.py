@@ -1,8 +1,9 @@
 import smtplib
 import json
+import os
 
 # initiate features config.
-with open("utils/config.json", "r") as file:
+with open(os.path.join(os.path.dirname(__file__), "config.json"), "r") as file:
     config = json.load(file)
 
 class Mailer:

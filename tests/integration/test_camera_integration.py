@@ -70,6 +70,7 @@ class TestCameraIntegration:
         
         result = run_with_timeout([
             'python', 'legacy/old_scripts/people_counter.py',
+            '--prototxt', 'detector/MobileNetSSD_deploy.prototxt',
             '--model', 'detector/MobileNetSSD_deploy.caffemodel',
             '--input', video_path,
             '--output', 'temp_camera_test_output.mp4'

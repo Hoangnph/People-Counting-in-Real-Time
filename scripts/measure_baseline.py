@@ -105,7 +105,7 @@ def measure_legacy_performance(video_path, model_path):
 
 if __name__ == '__main__':
     # Check if test video exists
-    video_path = 'utils/data/tests/test_1.mp4'
+    video_path = 'data/videos/test_1.mp4'
     model_path = 'detector/MobileNetSSD_deploy.caffemodel'
     
     if not os.path.exists(video_path):

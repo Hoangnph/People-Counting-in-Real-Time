@@ -5,6 +5,7 @@ import pytest
 import subprocess
 import time
 import psutil
+import os
 from test_helpers import run_with_timeout, monitor_memory
 
 class TestMultiThreading:
@@ -21,6 +22,7 @@ class TestMultiThreading:
         start_time = time.time()
         result = run_with_timeout([
             'python', 'legacy/old_scripts/people_counter.py',
+            '--prototxt', 'detector/MobileNetSSD_deploy.prototxt',
             '--model', 'detector/MobileNetSSD_deploy.caffemodel',
             '--input', video_path,
             '--output', 'temp_threaded_output.mp4'
@@ -48,6 +50,7 @@ class TestMultiThreading:
         # Run processing in background
         process = subprocess.Popen([
             'python', 'legacy/old_scripts/people_counter.py',
+            '--prototxt', 'detector/MobileNetSSD_deploy.prototxt',
             '--model', 'detector/MobileNetSSD_deploy.caffemodel',
             '--input', video_path,
             '--output', 'temp_memory_test_output.mp4'
@@ -79,6 +82,7 @@ class TestMultiThreading:
         for i in range(2):
             process = subprocess.Popen([
                 'python', 'legacy/old_scripts/people_counter.py',
+                '--prototxt', 'detector/MobileNetSSD_deploy.prototxt',
                 '--model', 'detector/MobileNetSSD_deploy.caffemodel',
                 '--input', video_path,
                 '--output', f'temp_concurrent_{i}_output.mp4'

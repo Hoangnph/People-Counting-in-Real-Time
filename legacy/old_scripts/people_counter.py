@@ -1,10 +1,15 @@
-from tracker.centroidtracker import CentroidTracker
-from tracker.trackableobject import TrackableObject
+import sys
+import os
+sys.path.append(os.path.join(os.path.dirname(__file__), '..', 'tracker', 'tracker'))
+sys.path.append(os.path.join(os.path.dirname(__file__), '..', 'utils', 'utils'))
+
+from centroidtracker import CentroidTracker
+from trackableobject import TrackableObject
 from imutils.video import VideoStream
 from itertools import zip_longest
-from utils.mailer import Mailer
+from mailer import Mailer
 from imutils.video import FPS
-from utils import thread
+import thread
 import numpy as np
 import threading
 import argparse
@@ -24,7 +29,7 @@ start_time = time.time()
 logging.basicConfig(level = logging.INFO, format = "[INFO] %(message)s")
 logger = logging.getLogger(__name__)
 # initiate features config.
-with open("utils/config.json", "r") as file:
+with open(os.path.join(os.path.dirname(__file__), "..", "utils", "utils", "config.json"), "r") as file:
     config = json.load(file)
 
 def parse_arguments():
@@ -56,7 +61,7 @@ def log_data(move_in, in_time, move_out, out_time):
 	# transpose the data to align the columns properly
 	export_data = zip_longest(*data, fillvalue = '')
 
-	with open('utils/data/logs/counting_data.csv', 'w', newline = '') as myfile:
+	with open(os.path.join(os.path.dirname(__file__), "..", "utils", "utils", "data", "logs", "counting_data.csv"), 'w', newline = '') as myfile:
 		wr = csv.writer(myfile, quoting = csv.QUOTE_ALL)
 		if myfile.tell() == 0: # check if header rows are already existing
 			wr.writerow(("Move In", "In Time", "Move Out", "Out Time"))
